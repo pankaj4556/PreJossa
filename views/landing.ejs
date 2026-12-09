@@ -1,78 +1,873 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PreJOSAA — JoSAA Choice Filling & College Explorer</title>
-  <meta name="description" content="Prepare your official JoSAA choice filling sequence in minutes with verified cutoffs, NIRF rankings, and placement statistics for 23 IITs and 31 NITs.">
-  <meta name="theme-color" content="#070d1e">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="shortcut icon" href="/favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PreJOSAA // JoSAA &amp; CSAB Engineering Counseling Intelligence</title>
+    <meta name="description" content="Prepare your official JoSAA choice filling sequence in minutes with verified cutoffs, NIRF rankings, and placement statistics across IITs and NITs.">
+    <meta name="theme-color" content="#F4F3EF">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
 
-  <!-- Preload Critical LCP Hero Image -->
-  <link rel="preload" as="image" href="/images/student.png" fetchpriority="high" type="image/png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Google Fonts: Space Grotesk, Syne, Inter, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F4F3EF',
+                        paperDark: '#EAE8E1',
+                        gridLine: '#E2DFD7',
+                        ink: '#141413',
+                        slateMuted: '#5C5B57',
+                        vermilion: '#E84A27',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F3EF;
+            color: #141413;
+            overflow-x: hidden;
+            margin: 0;
+        }
 
-  <!-- Pre-compiled Ahead-of-Time (AOT) Tailwind CSS -->
-  <link rel="stylesheet" href="/css/tailwind.output.css">
+        /* Subtle Architectural Paper Grain Overlay */
+        .paper-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        }
 
-  <style>
-    /* Lenis Recommended CSS */
-    html.lenis, html.lenis body {
-      height: auto;
-    }
-    .lenis.lenis-smooth {
-      scroll-behavior: auto !important;
-    }
-    .lenis.lenis-smooth [data-lenis-prevent] {
-      overscroll-behavior: contain;
-    }
-    .lenis.lenis-stopped {
-      overflow: hidden;
-    }
-    .lenis.lenis-scrolling iframe {
-      pointer-events: none;
-    }
-    body {
-      background-color: #070d1e;
-      color: #f1f5f9;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 0;
-    }
-    /* Subtle custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #070d1e;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(59, 130, 246, 0.5);
-    }
-  </style>
+        /* Crisp Architectural Drafting Grid */
+        .drafting-grid {
+            background-size: 64px 64px;
+            background-image:
+                linear-gradient(to right, #E2DFD7 1px, transparent 1px),
+                linear-gradient(to bottom, #E2DFD7 1px, transparent 1px);
+        }
+
+        /* Editorial Typography Transitions */
+        .story-transition {
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .story-hidden {
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+        }
+
+        .story-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EAE8E1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B8B5AC;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #141413;
+        }
+
+        #canvas-container {
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+    </style>
 </head>
-<body class="bg-[#070d1e] text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
-  <!-- React Mount Root -->
-  <div id="landing-root"></div>
+<body class="antialiased min-h-screen flex flex-col justify-between relative selection:bg-vermilion selection:text-white">
 
-  <!-- Initial Stats and Config injected for client use -->
-  <script id="__INITIAL_DATA__" type="application/json">
-    <%- JSON.stringify({ stats: typeof stats !== 'undefined' ? stats : {}, user: typeof user !== 'undefined' ? user : null }) %>
-  </script>
-  <script>
-    window.__INITIAL_DATA__ = JSON.parse(document.getElementById('__INITIAL_DATA__').textContent || '{}');
-  </script>
+    <!-- Initial Stats and User Config injected from server -->
+    <script id="__INITIAL_DATA__" type="application/json">
+        <%- JSON.stringify({ stats: typeof stats !== 'undefined' ? stats : {}, user: typeof user !== 'undefined' ? user : null }) %>
+    </script>
+    <script>
+        window.__INITIAL_DATA__ = JSON.parse(document.getElementById('__INITIAL_DATA__').textContent || '{}');
+    </script>
 
-  <!-- React Landing Bundle -->
-  <script src="/dist/landing.bundle.js" defer></script>
+    <!-- Architectural Drafting Grid & Subtle Grain -->
+    <div class="fixed inset-0 drafting-grid pointer-events-none z-0 opacity-75"></div>
+    <div class="fixed inset-0 paper-grain pointer-events-none z-0"></div>
+
+    <!-- Top Swiss Architectural Header -->
+    <header class="relative z-20 w-full px-5 py-4 md:px-12 border-b border-ink/15 bg-paper/90 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3.5 group focus:outline-none">
+                <!-- Geometric Registration Mark -->
+                <div class="w-7 h-7 border border-ink flex items-center justify-center relative shrink-0">
+                    <div class="w-2.5 h-2.5 bg-vermilion transition-transform group-hover:scale-110"></div>
+                    <span class="absolute -top-1 -left-1 w-1.5 h-1.5 border-t border-l border-ink"></span>
+                    <span class="absolute -bottom-1 -right-1 w-1.5 h-1.5 border-b border-r border-ink"></span>
+                </div>
+                <div class="flex items-baseline gap-2.5">
+                    <span class="font-display font-extrabold tracking-tight text-base md:text-lg text-ink">PreJOSAA</span>
+                    <span class="hidden lg:inline-block font-mono text-[11px] text-slateMuted tracking-widest uppercase">// Counseling &amp; Seat Matrix Index</span>
+                </div>
+            </a>
+
+            <!-- Desktop Route Navigation -->
+            <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 font-mono text-[11px] uppercase tracking-wider text-slateMuted">
+                <a href="/explore" class="hover:text-ink transition-colors">Explore</a>
+                <a href="/nirf" class="hover:text-ink transition-colors">NIRF</a>
+                <a href="/branches" class="hover:text-ink transition-colors">Branches</a>
+                <a href="/about" class="hover:text-ink transition-colors">Sources</a>
+            </nav>
+
+            <!-- Live Azimuth Telemetry + App Action Buttons -->
+            <div class="flex items-center gap-2 md:gap-3">
+                <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 border border-ink/20 bg-paperDark/60 font-mono text-xs">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-vermilion"></span>
+                    <span id="status-text" class="text-slateMuted uppercase tracking-wider">Auto-Orbit</span>
+                    <span class="text-ink/25">|</span>
+                    <span id="angle-readout" class="font-semibold text-ink">000°</span>
+                </div>
+
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/logout" title="Signed in as <%= user.email %>" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider font-medium bg-paper hover:bg-paperDark text-ink border border-ink/25 transition-colors">
+                        <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+                        <span class="max-w-[90px] truncate"><%= user.name %></span>
+                        <span class="text-slateMuted">/ Out</span>
+                    </a>
+                <% } else { %>
+                    <a href="/login" class="hidden sm:inline-flex px-3.5 py-2 rounded-md text-xs font-mono uppercase tracking-wider font-medium bg-paper hover:bg-paperDark text-ink border border-ink/25 transition-colors">
+                        Sign In
+                    </a>
+                <% } %>
+
+                <a href="/generator" class="px-3.5 sm:px-4 py-2 rounded-md text-xs font-mono uppercase tracking-wider font-medium bg-ink hover:bg-vermilion text-paper transition-colors flex items-center gap-1.5">
+                    <span>Start Generator</span>
+                    <span>&#8599;</span>
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="btn-mobile-menu" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-md border border-ink/25 bg-paper hover:bg-paperDark text-ink transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Route Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden mt-3 pt-3 border-t border-ink/15 space-y-2 font-mono text-xs uppercase tracking-wider">
+            <div class="grid grid-cols-2 gap-2">
+                <a href="/explore" class="px-3 py-2 rounded border border-ink/15 bg-paperDark/50 text-ink hover:border-ink">Explore Institutes</a>
+                <a href="/nirf" class="px-3 py-2 rounded border border-ink/15 bg-paperDark/50 text-ink hover:border-ink">NIRF Rankings</a>
+                <a href="/branches" class="px-3 py-2 rounded border border-ink/15 bg-paperDark/50 text-ink hover:border-ink">Branch Directory</a>
+                <a href="/about" class="px-3 py-2 rounded border border-ink/15 bg-paperDark/50 text-ink hover:border-ink">Data Sources</a>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/logout" class="flex-1 text-center px-3 py-2 rounded border border-ink/25 text-ink">Log Out (<%= user.name %>)</a>
+                <% } else { %>
+                    <a href="/login" class="flex-1 text-center px-3 py-2 rounded border border-ink/25 text-ink">Sign In</a>
+                    <a href="/signup" class="flex-1 text-center px-3 py-2 rounded bg-ink text-paper">Sign Up</a>
+                <% } %>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Editorial Split Canvas -->
+    <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Left Column: Swiss Editorial Typography Synchronized to 5 Globe Nodes -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-6 order-2 lg:order-1 z-20">
+
+            <!-- Editorial Index & Coordinate Bar -->
+            <div class="flex items-center justify-between border-b border-ink/15 pb-3 font-mono text-xs">
+                <div class="flex items-center gap-3">
+                    <span id="chapter-fraction" class="px-2 py-0.5 bg-vermilion text-white font-semibold">NODE 01 / 05</span>
+                    <span id="story-tag" class="uppercase tracking-[0.16em] text-ink font-semibold">COUNSELLING &amp; RANK ENGINE</span>
+                </div>
+                <span id="sector-range-label" class="text-slateMuted">000° – 071°</span>
+            </div>
+
+            <!-- Dynamic Story Container + About & Insights Panel -->
+            <div class="relative min-h-[300px] sm:min-h-[325px] flex flex-col justify-center">
+                <div id="story-content" class="story-transition story-visible space-y-5">
+                    <div class="space-y-3">
+                        <h1 id="story-title" class="font-display text-3xl sm:text-4xl md:text-[3rem] font-extrabold tracking-tight text-ink leading-[1.06]">
+                            Precision Rank Mapping for JoSAA &amp; CSAB.
+                        </h1>
+                        <p id="story-desc" class="text-slateMuted text-sm sm:text-base leading-relaxed max-w-xl font-normal">
+                            Calibrate JEE Main &amp; Advanced ranks, category reservations, and home-state quotas to model realistic admission probabilities before locking your choice order.
+                        </p>
+                    </div>
+
+                    <!-- Structured About & Insights Card for Active Node -->
+                    <div id="node-insights-card" class="p-4 rounded bg-paperDark/75 border border-ink/15 space-y-3">
+                        <div class="flex items-center justify-between border-b border-ink/10 pb-2 font-mono text-[11px]">
+                            <span id="insights-header" class="uppercase tracking-wider font-semibold text-vermilion">ABOUT &amp; INSIGHTS // PROBABILITY ENGINE</span>
+                            <span id="insights-badge" class="text-ink font-medium">JEE MAIN + ADV</span>
+                        </div>
+                        <p id="insights-summary" class="text-xs text-ink/85 leading-relaxed">
+                            Evaluates multi-year closing rank distributions across Open, EWS, OBC-NCL, SC, and ST pools with home-state vs. other-state seat matrix weighting.
+                        </p>
+                        <div id="insights-metrics" class="grid grid-cols-3 gap-2 pt-1">
+                            <!-- Populated dynamically per active node -->
+                        </div>
+                    </div>
+
+                    <!-- Contextual Primary & Secondary Actions for Active Node -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a id="node-primary-cta" href="/generator" class="px-4 py-2.5 rounded-md text-xs font-mono uppercase tracking-wider font-semibold bg-ink hover:bg-vermilion text-paper transition-colors inline-flex items-center gap-2">
+                            <span id="node-primary-cta-label">Start Choice Generator</span>
+                            <span>&#8599;</span>
+                        </a>
+                        <a id="node-secondary-cta" href="/explore" class="px-4 py-2.5 rounded-md text-xs font-mono uppercase tracking-wider font-medium bg-paper hover:bg-paperDark text-ink border border-ink/25 transition-colors inline-flex items-center gap-2">
+                            <span id="node-secondary-cta-label">Explore Institutes</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Node Stepper & Interactive Progress Rule -->
+            <div class="pt-3 border-t border-ink/15 space-y-3">
+                <div class="grid grid-cols-5 gap-1.5 sm:gap-2" id="sector-dots">
+                    <!-- 5 Node bars injected via JS -->
+                </div>
+                <div class="flex items-center justify-between text-[11px] font-mono text-slateMuted uppercase tracking-wider">
+                    <span>[ Rotate Globe Across 5 Nodes ]</span>
+                    <span class="xl:hidden text-ink font-semibold" id="mobile-angle-readout">000°</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Architectural Wireframe Earth Viewport -->
+        <div class="lg:col-span-6 relative h-[370px] sm:h-[460px] lg:h-[560px] w-full flex items-center justify-center order-1 lg:order-2">
+            <!-- Technical Crosshair Frame Around Canvas -->
+            <div id="canvas-container" class="w-full h-full relative flex items-center justify-center border border-ink/15 bg-paperDark/30 rounded-lg">
+                <!-- Corner Registration Ticks -->
+                <span class="absolute top-2.5 left-3 font-mono text-[10px] text-slateMuted pointer-events-none">+ 90°N</span>
+                <span class="absolute top-2.5 right-3 font-mono text-[10px] text-slateMuted pointer-events-none">PROJ // ORTHO</span>
+                <span class="absolute bottom-2.5 left-3 font-mono text-[10px] text-slateMuted pointer-events-none">- 90°S</span>
+                <span class="absolute bottom-2.5 right-3 font-mono text-[10px] text-vermilion font-medium pointer-events-none">&#9679; LIVE MESH</span>
+
+                <!-- Floating Drag Prompt Badge -->
+                <div id="drag-hint" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded bg-ink text-paper font-mono text-[11px] uppercase tracking-wider pointer-events-none transition-opacity duration-500 flex items-center gap-2 shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+                    Drag Cursor to Rotate
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Swiss Technical Footer -->
+    <footer class="relative z-20 w-full px-6 py-3.5 md:px-12 border-t border-ink/15 bg-paper/95 font-mono text-xs text-slateMuted">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+                <label class="inline-flex items-center gap-2 cursor-pointer hover:text-ink transition-colors">
+                    <input type="checkbox" id="toggle-autorotate" checked class="accent-[#E84A27] w-3.5 h-3.5 cursor-pointer">
+                    <span>IDLE ROTATION</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer hover:text-ink transition-colors">
+                    <input type="checkbox" id="toggle-nodes" checked class="accent-[#E84A27] w-3.5 h-3.5 cursor-pointer">
+                    <span>5 COUNSELING NODES</span>
+                </label>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-4 text-[11px] uppercase tracking-wider">
+                <a href="/generator" class="hover:text-ink transition-colors">Generator</a>
+                <a href="/explore" class="hover:text-ink transition-colors">Colleges</a>
+                <a href="/nirf" class="hover:text-ink transition-colors">NIRF</a>
+                <a href="/branches" class="hover:text-ink transition-colors">Branches</a>
+                <a href="/about" class="hover:text-ink transition-colors">Disclaimer</a>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-4">
+                <span class="hidden sm:inline">PLATFORM: <strong class="text-ink font-semibold">PREJOSAA ENGINE</strong></span>
+                <span class="text-ink/25 hidden sm:inline">|</span>
+                <button id="btn-reset-view" type="button" class="text-vermilion hover:underline underline-offset-4 font-semibold uppercase">
+                    Reset 000°
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Crisp Architectural Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded bg-ink text-paper border-l-4 border-vermilion font-mono text-xs shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        Notification message
+    </div>
+
+    <script>
+        const initialData = window.__INITIAL_DATA__ || {};
+        const stats = initialData.stats || {};
+        const iitCount = stats.iitCount || 23;
+        const nitCount = stats.nitCount || 31;
+        const totalCoreInstitutes = iitCount + nitCount;
+        const branchCount = stats.branchCount || 694;
+        const cutoffLabel = stats.cutoffCount ? `${Number(stats.cutoffCount).toLocaleString('en-IN')}+ Rows` : 'Official 2024';
+
+        /**
+         * ============================================================================
+         * 1. PREJOSAA 5-NODE ROTATION CHAPTERS & INSIGHTS (72° PER NODE)
+         * ============================================================================
+         */
+        const storySectors = [
+            {
+                range: "000° – 071°",
+                shortLabel: "Counselling",
+                tag: "NODE 01 // RANK & PERCENTILE ENGINE",
+                title: "Precision Rank Mapping for JoSAA & CSAB.",
+                desc: "Calibrate JEE Main & Advanced ranks, category reservations, and home-state quotas to model realistic admission probabilities before locking your choice order.",
+                insightsHeader: "ABOUT & INSIGHTS // PROBABILITY ENGINE",
+                insightsBadge: "JEE MAIN + ADV",
+                insightsSummary: "Evaluates verified closing rank distributions across Open, EWS, OBC-NCL, SC, and ST pools with home-state vs. other-state seat matrix weighting.",
+                metrics: [
+                    { label: "QUOTA FILTERS", value: "HS / OS / AI" },
+                    { label: "RISK TIERS", value: "Safe • Mod • Amb" },
+                    { label: "CUTOFF INDEX", value: cutoffLabel }
+                ],
+                primaryCtaLabel: "Start Choice Generator",
+                primaryCtaHref: "/generator",
+                secondaryCtaLabel: "Explore Institutes",
+                secondaryCtaHref: "/explore"
+            },
+            {
+                range: "072° – 143°",
+                shortLabel: "Branches",
+                tag: "NODE 02 // BRANCH & CURRICULUM MATRIX",
+                title: "Side-by-Side Branch & Curriculum Analytics.",
+                desc: "Compare Computer Science, Electronics, Electrical, Mechanical, and Core disciplines across median CTC packages, academic rigor, and institute availability.",
+                insightsHeader: "ABOUT & INSIGHTS // DISCIPLINE COMPARISON",
+                insightsBadge: "CSE • ECE • EE • ME",
+                insightsSummary: "Balances branch preference against institute tier so aspirants avoid sacrificing high-growth curriculum tracks for arbitrary preference ordering.",
+                metrics: [
+                    { label: "CANONICAL TRACKS", value: `${branchCount} Branches` },
+                    { label: "BENCHMARKS", value: "Median & Placement %" },
+                    { label: "DEGREE MODES", value: "B.Tech / Dual" }
+                ],
+                primaryCtaLabel: "Browse Branch Directory",
+                primaryCtaHref: "/branches",
+                secondaryCtaLabel: "Build Choice List",
+                secondaryCtaHref: "/generator"
+            },
+            {
+                range: "144° – 215°",
+                shortLabel: "NIRF Intel",
+                tag: "NODE 03 // NIRF & ROUND INTELLIGENCE",
+                title: "Verified NIRF Tiers & Round-by-Round Shifts.",
+                desc: "Track official NIRF Engineering rankings alongside Round 1–5 closing rank drift to identify high-probability float and slide opportunities.",
+                insightsHeader: "ABOUT & INSIGHTS // RANKING & CUTOFF VOLATILITY",
+                insightsBadge: "NIRF + JOSAA ROUNDS",
+                insightsSummary: "Cross-references official NIRF scores with historical opening and closing rank checkpoints so every preference decision rests on audited data.",
+                metrics: [
+                    { label: "RANKING ARCHIVE", value: "Official NIRF 2024" },
+                    { label: "DECISION MODE", value: "Freeze / Float / Slide" },
+                    { label: "DATA POLICY", value: "100% Verified" }
+                ],
+                primaryCtaLabel: "View NIRF Rankings",
+                primaryCtaHref: "/nirf",
+                secondaryCtaLabel: "Data Sources",
+                secondaryCtaHref: "/about"
+            },
+            {
+                range: "216° – 287°",
+                shortLabel: "Placements",
+                tag: "NODE 04 // PLACEMENTS & EXPORT DOSSIERS",
+                title: "Placement Benchmarks & Exportable Reports.",
+                desc: "Inspect institute-wise average, median, and highest packages, then export structured choice preference lists in PDF, Excel, CSV, or Word formats.",
+                insightsHeader: "ABOUT & INSIGHTS // COUNSELING WORKFLOW",
+                insightsBadge: "PDF • XLSX • CSV • DOCX",
+                insightsSummary: "Eliminates last-minute portal stress with structured priority tables, Safe/Moderate/Ambitious classification, and print-ready choice dossiers.",
+                metrics: [
+                    { label: "ROI METRICS", value: "Avg / Median LPA" },
+                    { label: "EXPORT FORMATS", value: "PDF / XLSX / DOCX" },
+                    { label: "LIST CAPACITY", value: "Up to 300 Choices" }
+                ],
+                primaryCtaLabel: "Generate & Export List",
+                primaryCtaHref: "/generator",
+                secondaryCtaLabel: "Methodology",
+                secondaryCtaHref: "/about"
+            },
+            {
+                range: "288° – 359°",
+                shortLabel: "Colleges",
+                tag: "NODE 05 // ENGINEERING COLLEGES",
+                title: `Engineering Colleges: ${iitCount} IITs & ${nitCount} NITs.`,
+                desc: `Explore verified institutional dossiers across ${totalCoreInstitutes} premier Indian engineering campuses—with transparent state quotas, seat types, placements, and cutoff histories.`,
+                insightsHeader: "ABOUT & INSIGHTS // PREJOSAA INSTITUTE DIRECTORY",
+                insightsBadge: `${totalCoreInstitutes} INSTITUTES`,
+                insightsSummary: "Built inside PreJOSAA to unify scattered JoSAA matrices into actionable campus profiles: NIRF trajectory, gender-neutral vs. female-only pools, and branch-wise cutoffs.",
+                metrics: [
+                    { label: "INSTITUTE TIERS", value: `${iitCount} IIT • ${nitCount} NIT` },
+                    { label: "KEY INSIGHT", value: "HS vs OS Quota" },
+                    { label: "CAMPUS DATA", value: "Cutoffs & Placements" }
+                ],
+                primaryCtaLabel: "Explore All Institutes",
+                primaryCtaHref: "/explore",
+                secondaryCtaLabel: "Open Choice Builder",
+                secondaryCtaHref: "/generator"
+            }
+        ];
+
+        // State variables
+        let currentSectorIndex = 0;
+        let autoRotateEnabled = true;
+        let showNodesEnabled = true;
+        let transitionTimer = null;
+
+        // DOM Elements
+        const storyContent = document.getElementById('story-content');
+        const chapterFraction = document.getElementById('chapter-fraction');
+        const sectorRangeLabel = document.getElementById('sector-range-label');
+        const storyTag = document.getElementById('story-tag');
+        const storyTitle = document.getElementById('story-title');
+        const storyDesc = document.getElementById('story-desc');
+        const insightsHeader = document.getElementById('insights-header');
+        const insightsBadge = document.getElementById('insights-badge');
+        const insightsSummary = document.getElementById('insights-summary');
+        const insightsMetrics = document.getElementById('insights-metrics');
+        const primaryCta = document.getElementById('node-primary-cta');
+        const primaryCtaLabel = document.getElementById('node-primary-cta-label');
+        const secondaryCta = document.getElementById('node-secondary-cta');
+        const secondaryCtaLabel = document.getElementById('node-secondary-cta-label');
+        const angleReadout = document.getElementById('angle-readout');
+        const mobileAngleReadout = document.getElementById('mobile-angle-readout');
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+        const sectorDotsContainer = document.getElementById('sector-dots');
+        const dragHint = document.getElementById('drag-hint');
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+
+        function renderInsightsPanel(data) {
+            insightsHeader.textContent = data.insightsHeader;
+            insightsBadge.textContent = data.insightsBadge;
+            insightsSummary.textContent = data.insightsSummary;
+            insightsMetrics.innerHTML = data.metrics.map(m => `
+                <div class="px-2.5 py-2 rounded bg-paper border border-ink/10">
+                    <div class="font-mono text-[9px] uppercase tracking-wider text-slateMuted">${m.label}</div>
+                    <div class="font-mono text-[11px] font-semibold text-ink mt-0.5 truncate">${m.value}</div>
+                </div>
+            `).join('');
+            primaryCta.href = data.primaryCtaHref;
+            primaryCtaLabel.textContent = data.primaryCtaLabel;
+            secondaryCta.href = data.secondaryCtaHref;
+            secondaryCtaLabel.textContent = data.secondaryCtaLabel;
+        }
+
+        function rotateToSector(idx) {
+            const targetDeg = idx * 72 + 36;
+            const currentRad = earthGroup.rotation.y;
+            const targetMod = THREE.MathUtils.degToRad(targetDeg);
+            const currentMod = ((currentRad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+            let delta = targetMod - currentMod;
+            if (delta > Math.PI) delta -= Math.PI * 2;
+            if (delta < -Math.PI) delta += Math.PI * 2;
+            targetRotationY = currentRad + delta;
+            velocityY = 0;
+        }
+
+        function renderSectorIndicators() {
+            sectorDotsContainer.innerHTML = '';
+            storySectors.forEach((sector, idx) => {
+                const isActive = idx === currentSectorIndex;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'group text-left py-2 transition-all focus:outline-none';
+                btn.setAttribute('aria-label', `Jump to Node 0${idx + 1}: ${sector.shortLabel}`);
+                btn.innerHTML = `
+                    <div class="h-1 w-full mb-1.5 transition-colors duration-300 ${
+                        isActive ? 'bg-vermilion' : 'bg-ink/15 group-hover:bg-ink/40'
+                    }"></div>
+                    <div class="font-mono text-[10px] tracking-tight transition-colors truncate ${
+                        isActive ? 'text-ink font-semibold' : 'text-slateMuted group-hover:text-ink'
+                    }">0${idx + 1} ${sector.shortLabel}</div>
+                `;
+                btn.addEventListener('click', () => rotateToSector(idx));
+                sectorDotsContainer.appendChild(btn);
+            });
+        }
+
+        function triggerTextTransition(newIndex) {
+            if (newIndex === currentSectorIndex) return;
+            currentSectorIndex = newIndex;
+            renderSectorIndicators();
+            updateActiveNodeVisuals(newIndex);
+
+            if (transitionTimer) clearTimeout(transitionTimer);
+
+            storyContent.classList.remove('story-visible');
+            storyContent.classList.add('story-hidden');
+
+            transitionTimer = setTimeout(() => {
+                const data = storySectors[newIndex];
+                chapterFraction.textContent = `NODE 0${newIndex + 1} / 0${storySectors.length}`;
+                sectorRangeLabel.textContent = data.range;
+                storyTag.textContent = data.tag;
+                storyTitle.textContent = data.title;
+                storyDesc.textContent = data.desc;
+                renderInsightsPanel(data);
+
+                storyContent.classList.remove('story-hidden');
+                storyContent.classList.add('story-visible');
+            }, 230);
+        }
+
+        /**
+         * ============================================================================
+         * 2. THREE.JS ARCHITECTURAL WIREFRAME EARTH SETUP (STRICTLY 5 NODES)
+         * ============================================================================
+         */
+        let scene, camera, renderer, earthGroup, nodesGroup;
+        let nodeMeshes = [];
+        let isDragging = false;
+        let previousPointerX = 0;
+        let previousPointerY = 0;
+        let velocityX = 0;
+        let velocityY = 0;
+        let targetRotationY = null;
+
+        function updateActiveNodeVisuals(activeIndex) {
+            nodeMeshes.forEach((item, idx) => {
+                const isActive = idx === activeIndex;
+                item.dot.scale.setScalar(isActive ? 1.55 : 0.95);
+                item.dot.material.color.setHex(isActive ? 0xE84A27 : 0x141413);
+                item.halo.scale.setScalar(isActive ? 1.65 : 0.85);
+                item.halo.material.color.setHex(isActive ? 0xE84A27 : 0x5C5B57);
+                item.halo.material.opacity = isActive ? 0.95 : 0.35;
+            });
+        }
+
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            const width = container.clientWidth || 400;
+            const height = container.clientHeight || 400;
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
+            camera.position.z = 5.4;
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            earthGroup = new THREE.Group();
+            earthGroup.rotation.z = THREE.MathUtils.degToRad(14);
+            earthGroup.rotation.x = THREE.MathUtils.degToRad(12);
+            scene.add(earthGroup);
+
+            const radius = 1.92;
+
+            const coreGeo = new THREE.SphereGeometry(radius * 0.985, 40, 40);
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0xF4F3EF,
+                transparent: true,
+                opacity: 0.84
+            });
+            earthGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+            const wireGeo = new THREE.SphereGeometry(radius, 32, 24);
+            const wireMat = new THREE.MeshBasicMaterial({
+                color: 0x141413,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.22
+            });
+            earthGroup.add(new THREE.Mesh(wireGeo, wireMat));
+
+            const pointsGeo = new THREE.IcosahedronGeometry(radius * 1.005, 3);
+            const pointsMat = new THREE.PointsMaterial({
+                color: 0x141413,
+                size: 0.02,
+                transparent: true,
+                opacity: 0.55
+            });
+            earthGroup.add(new THREE.Points(pointsGeo, pointsMat));
+
+            const ringGeo = new THREE.RingGeometry(radius * 1.018, radius * 1.024, 128);
+            const ringMat = new THREE.MeshBasicMaterial({
+                color: 0x141413,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.55
+            });
+            const equatorRing = new THREE.Mesh(ringGeo, ringMat);
+            equatorRing.rotation.x = Math.PI / 2;
+            earthGroup.add(equatorRing);
+
+            const orbitRingGeo = new THREE.RingGeometry(radius * 1.16, radius * 1.164, 128);
+            const orbitRingMat = new THREE.MeshBasicMaterial({
+                color: 0xE84A27,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.45
+            });
+            const orbitRing = new THREE.Mesh(orbitRingGeo, orbitRingMat);
+            orbitRing.rotation.x = Math.PI / 2.3;
+            orbitRing.rotation.y = Math.PI / 8;
+            earthGroup.add(orbitRing);
+
+            nodesGroup = new THREE.Group();
+            earthGroup.add(nodesGroup);
+            nodeMeshes = [];
+
+            const fivePreJossaNodes = [
+                { lat: 18.0,  lon: -90.0  },
+                { lat: -14.0, lon: -162.0 },
+                { lat: 24.0,  lon: 126.0  },
+                { lat: -18.0, lon: 54.0   },
+                { lat: 31.70, lon: -18.0  }
+            ];
+
+            const nodeVectors = fivePreJossaNodes.map(c => latLonToVector3(c.lat, c.lon, radius * 1.01));
+
+            nodeVectors.forEach((vec) => {
+                const dotGeo = new THREE.SphereGeometry(0.048, 16, 16);
+                const dotMat = new THREE.MeshBasicMaterial({ color: 0x141413 });
+                const dot = new THREE.Mesh(dotGeo, dotMat);
+                dot.position.copy(vec);
+                nodesGroup.add(dot);
+
+                const haloGeo = new THREE.RingGeometry(0.075, 0.11, 28);
+                const haloMat = new THREE.MeshBasicMaterial({
+                    color: 0x5C5B57,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.45
+                });
+                const halo = new THREE.Mesh(haloGeo, haloMat);
+                halo.position.copy(vec);
+                halo.lookAt(vec.clone().multiplyScalar(2));
+                nodesGroup.add(halo);
+
+                nodeMeshes.push({ dot, halo });
+            });
+
+            for (let i = 0; i < nodeVectors.length; i++) {
+                const start = nodeVectors[i];
+                const end = nodeVectors[(i + 1) % nodeVectors.length];
+                const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(radius * 1.24);
+
+                const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+                const curvePoints = curve.getPoints(36);
+                const arcGeo = new THREE.BufferGeometry().setFromPoints(curvePoints);
+                const arcMat = new THREE.LineBasicMaterial({
+                    color: 0xE84A27,
+                    transparent: true,
+                    opacity: 0.65
+                });
+                nodesGroup.add(new THREE.Line(arcGeo, arcMat));
+            }
+
+            updateActiveNodeVisuals(0);
+            setupPointerEvents(container);
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function latLonToVector3(lat, lon, radius) {
+            const phi = (90 - lat) * (Math.PI / 180);
+            const theta = (lon + 180) * (Math.PI / 180);
+            const x = -(radius * Math.sin(phi) * Math.cos(theta));
+            const z = radius * Math.sin(phi) * Math.sin(theta);
+            const y = radius * Math.cos(phi);
+            return new THREE.Vector3(x, y, z);
+        }
+
+        function setupPointerEvents(element) {
+            element.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                targetRotationY = null;
+                previousPointerX = e.clientX;
+                previousPointerY = e.clientY;
+                velocityX = 0;
+                velocityY = 0;
+                document.body.classList.add('select-none');
+
+                statusDot.className = 'w-2 h-2 rounded-full bg-ink';
+                statusText.textContent = 'Manual Drag';
+                dragHint.style.opacity = '0';
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+
+                const deltaX = e.clientX - previousPointerX;
+                const deltaY = e.clientY - previousPointerY;
+
+                previousPointerX = e.clientX;
+                previousPointerY = e.clientY;
+
+                velocityY = deltaX * 0.0065;
+                velocityX = deltaY * 0.0045;
+
+                earthGroup.rotation.y += velocityY;
+                earthGroup.rotation.x = THREE.MathUtils.clamp(
+                    earthGroup.rotation.x + velocityX,
+                    -0.72,
+                    0.72
+                );
+            });
+
+            const endDrag = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                document.body.classList.remove('select-none');
+                statusDot.className = 'w-2 h-2 rounded-full bg-vermilion';
+                statusText.textContent = autoRotateEnabled ? 'Auto-Orbit' : 'Static';
+            };
+
+            window.addEventListener('pointerup', endDrag);
+            window.addEventListener('pointercancel', endDrag);
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !renderer || !camera) return;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        }
+
+        /**
+         * ============================================================================
+         * 3. ANIMATION LOOP & YAW-TO-CHAPTER SYNCHRONIZATION
+         * ============================================================================
+         */
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (!isDragging) {
+                if (targetRotationY !== null) {
+                    const diff = targetRotationY - earthGroup.rotation.y;
+                    earthGroup.rotation.y += diff * 0.085;
+                    if (Math.abs(diff) < 0.004) {
+                        earthGroup.rotation.y = targetRotationY;
+                        targetRotationY = null;
+                    }
+                } else {
+                    earthGroup.rotation.y += velocityY;
+                    earthGroup.rotation.x = THREE.MathUtils.clamp(
+                        earthGroup.rotation.x + velocityX,
+                        -0.72,
+                        0.72
+                    );
+
+                    velocityY *= 0.94;
+                    velocityX *= 0.94;
+
+                    if (autoRotateEnabled && Math.abs(velocityY) < 0.0014) {
+                        earthGroup.rotation.y += 0.0022;
+                    }
+                }
+            }
+
+            const rawDeg = THREE.MathUtils.radToDeg(earthGroup.rotation.y) % 360;
+            const normalizedDeg = Math.floor((rawDeg + 360) % 360);
+            const formattedDeg = `${String(normalizedDeg).padStart(3, '0')}°`;
+
+            angleReadout.textContent = formattedDeg;
+            if (mobileAngleReadout) mobileAngleReadout.textContent = formattedDeg;
+
+            const activeSector = Math.floor(normalizedDeg / 72) % storySectors.length;
+            if (activeSector !== currentSectorIndex) {
+                triggerTextTransition(activeSector);
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        /**
+         * ============================================================================
+         * 4. UI CONTROLS & INITIALIZATION
+         * ============================================================================
+         */
+        function initUIControls() {
+            renderSectorIndicators();
+            renderInsightsPanel(storySectors[0]);
+
+            const first = storySectors[0];
+            storyTag.textContent = first.tag;
+            storyTitle.textContent = first.title;
+            storyDesc.textContent = first.desc;
+
+            document.getElementById('toggle-autorotate').addEventListener('change', (e) => {
+                autoRotateEnabled = e.target.checked;
+                statusText.textContent = autoRotateEnabled ? 'Auto-Orbit' : 'Static';
+            });
+
+            document.getElementById('toggle-nodes').addEventListener('change', (e) => {
+                showNodesEnabled = e.target.checked;
+                if (nodesGroup) nodesGroup.visible = showNodesEnabled;
+            });
+
+            document.getElementById('btn-reset-view').addEventListener('click', () => {
+                velocityX = 0;
+                velocityY = 0;
+                const currentRad = earthGroup.rotation.y;
+                const currentMod = ((currentRad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+                let delta = -currentMod;
+                if (delta < -Math.PI) delta += Math.PI * 2;
+                targetRotationY = currentRad + delta;
+                earthGroup.rotation.x = THREE.MathUtils.degToRad(12);
+                showToast('Meridian reset to 000°');
+            });
+
+            // Mobile menu drawer toggle
+            const mobileMenuBtn = document.getElementById('btn-mobile-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+                });
+            }
+
+            // Keyboard arrow navigation across the 5 nodes
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    rotateToSector((currentSectorIndex + 1) % storySectors.length);
+                } else if (e.key === 'ArrowLeft') {
+                    rotateToSector((currentSectorIndex - 1 + storySectors.length) % storySectors.length);
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initThreeJS();
+            initUIControls();
+            animate();
+        });
+    </script>
 </body>
 </html>
