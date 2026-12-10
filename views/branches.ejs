@@ -6,11 +6,11 @@
   <!-- Header -->
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
-      <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-2.5">
-        <i data-lucide="git-branch" class="w-3.5 h-3.5 text-blue-600"></i>
+      <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold uppercase tracking-wider mb-2.5">
+        <i data-lucide="git-branch" class="w-3.5 h-3.5 text-blue-900"></i>
         <span>Canonical JoSAA Disciplines</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Engineering Branches (IITs &amp; NITs)</h1>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Engineering Branches (IITs &amp; NITs)</h1>
       <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
         Explore academic specializations mapped across all 54 institutes in the JoSAA seat allocation framework.
       </p>
@@ -22,25 +22,25 @@
         <i data-lucide="search" class="w-4 h-4"></i>
       </div>
       <input type="text" id="branchSearch" placeholder="Filter branches..."
-             class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-900 bg-white">
+             class="form-input pl-9.5 text-xs">
     </div>
   </div>
 
   <!-- Disciplines Cards Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="branchesGrid">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="branchesGrid">
     <% branches.forEach(b => { %>
-      <div class="branch-card bg-white border border-slate-200/90 rounded-3xl p-6 hover:border-blue-300 hover:shadow-lg transition-all flex flex-col justify-between group" data-name="<%= b.canonical_name.toLowerCase() %> <%= b.group_name.toLowerCase() %>">
+      <div class="branch-card app-card app-card-interactive p-5 flex flex-col justify-between group" data-name="<%= b.canonical_name.toLowerCase() %> <%= b.group_name.toLowerCase() %>">
         <div>
-          <div class="flex items-center justify-between mb-3.5">
-            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 font-mono">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 font-mono border border-slate-200">
               <%= b.group_name %>
             </span>
-            <span class="text-xs font-extrabold text-blue-700 bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-lg font-mono">
+            <span class="text-xs font-bold text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md font-mono">
               <%= b.institute_count %> Colleges
             </span>
           </div>
 
-          <h3 class="text-base font-extrabold text-slate-900 mb-2 leading-snug group-hover:text-blue-600 transition">
+          <h3 class="text-sm font-bold text-slate-900 mb-1.5 leading-snug group-hover:text-blue-900 transition">
             <%= b.canonical_name %>
           </h3>
           <p class="text-xs text-slate-500 leading-relaxed mb-4">
@@ -48,9 +48,9 @@
           </p>
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
           <span class="text-[11px] text-slate-400 font-medium">B.Tech / B.S. Programs</span>
-          <a href="/explore" class="font-bold text-blue-600 hover:text-blue-800 flex items-center space-x-1 group-hover:translate-x-0.5 transition-transform">
+          <a href="/explore" class="font-bold text-blue-900 hover:text-blue-700 flex items-center space-x-1 transition">
             <span>Find offering institutes</span>
             <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
           </a>

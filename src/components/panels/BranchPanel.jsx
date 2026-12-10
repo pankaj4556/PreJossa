@@ -51,21 +51,13 @@ export default function BranchPanel() {
             <span className="text-slate-300">Discipline Taxonomy</span>
           </div>
 
-          {/* Big Outlined & Filled Headline */}
-          <div className="relative">
-            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black font-['Space_Grotesk'] tracking-tighter leading-none select-none">
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-200 to-white">
-                BRANCH
-              </span>
+          {/* Editorial Headline */}
+          <div className="space-y-1">
+            <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Discipline Taxonomy
             </h2>
-            <div
-              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-transparent select-none mt-1"
-              style={{
-                WebkitTextStroke: '1px rgba(192, 132, 252, 0.4)',
-                fontFamily: 'Space Grotesk'
-              }}
-            >
-              ALIGNMENT
+            <div className="text-xl sm:text-2xl font-semibold text-slate-400">
+              Circuital, Core & Emerging Branches
             </div>
           </div>
 

@@ -129,57 +129,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
     collegesGrid.innerHTML = sorted.map(inst => {
       const isIIT = inst.type === 'IIT';
-      const typeBadgeClass = isIIT 
-        ? 'bg-indigo-50 text-indigo-700 border border-indigo-200/80' 
-        : 'bg-amber-50 text-amber-800 border border-amber-200/80';
+      const typeBadgeClass = isIIT ? 'badge-iit' : 'badge-nit';
       
       const nirfRank = inst.nirf_rank;
       const nirfBadge = nirfRank 
-        ? `<span class="text-xs font-bold font-mono px-2.5 py-0.5 rounded-lg ${nirfRank <= 10 ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-slate-100 text-slate-700'}">NIRF #${nirfRank}</span>`
+        ? `<span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md ${nirfRank <= 10 ? 'bg-blue-50 text-blue-900 border border-blue-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}">NIRF #${nirfRank}</span>`
         : `<span class="text-xs text-slate-400 font-mono">Unranked</span>`;
 
       const avgLpa = inst.avg_placement_lpa ? `₹${inst.avg_placement_lpa} LPA` : 'N/A';
       const highestLpa = inst.highest_placement_lpa ? `₹${inst.highest_placement_lpa} LPA` : 'N/A';
 
       return `
-        <div class="bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-blue-400 hover:shadow-lg transition-all flex flex-col justify-between group">
+        <div class="app-card app-card-interactive p-4.5 flex flex-col justify-between group">
           <div>
             <!-- Top badge row -->
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold font-mono tracking-wider ${typeBadgeClass}">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="${typeBadgeClass}">
                 ${inst.type} • ${inst.josaa_code}
               </span>
               ${nirfBadge}
             </div>
 
             <!-- College Name -->
-            <h3 class="text-base font-bold text-slate-900 mb-1 leading-snug line-clamp-2 group-hover:text-blue-600 transition">
+            <h3 class="text-sm font-bold text-slate-900 mb-1 leading-snug line-clamp-2 group-hover:text-blue-900 transition">
               ${inst.name}
             </h3>
 
             <!-- Location -->
-            <p class="text-xs text-slate-500 mb-4 flex items-center space-x-1.5">
+            <p class="text-xs text-slate-500 mb-3.5 flex items-center space-x-1.5">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
               <span>${inst.city}, ${inst.state}</span>
             </p>
 
             <!-- Placement Box -->
-            <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100 mb-4">
+            <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-100 mb-3.5">
               <div>
-                <span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Avg Package</span>
-                <span class="font-extrabold text-slate-900 font-mono text-sm">${avgLpa}</span>
+                <span class="text-slate-400 block text-[9px] uppercase font-bold tracking-wider">Avg Package</span>
+                <span class="font-extrabold text-slate-900 font-mono text-xs tabular-numbers">${avgLpa}</span>
               </div>
               <div>
-                <span class="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Highest Package</span>
-                <span class="font-extrabold text-slate-900 font-mono text-sm">${highestLpa}</span>
+                <span class="text-slate-400 block text-[9px] uppercase font-bold tracking-wider">Highest Package</span>
+                <span class="font-extrabold text-slate-900 font-mono text-xs tabular-numbers">${highestLpa}</span>
               </div>
             </div>
           </div>
 
           <!-- Bottom Footer -->
-          <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-[11px] text-slate-400 font-mono">Est. ${inst.established_year || '-'}</span>
-            <a href="/college/${inst.josaa_code}" class="font-bold text-blue-600 hover:text-blue-800 flex items-center space-x-1 group-hover:translate-x-0.5 transition-transform">
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-[10px] text-slate-400 font-mono">Est. ${inst.established_year || '-'}</span>
+            <a href="/college/${inst.josaa_code}" class="font-bold text-blue-900 hover:text-blue-700 flex items-center space-x-1 transition">
               <span>View Cutoffs</span>
               <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
             </a>
@@ -195,9 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
   typeBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       typeBtns.forEach(b => {
-        b.className = 'type-filter-btn flex-1 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition';
+        b.className = 'type-filter-btn flex-1 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition';
       });
-      btn.className = 'type-filter-btn flex-1 py-2 rounded-xl bg-white shadow-xs text-blue-700 transition';
+      btn.className = 'type-filter-btn flex-1 py-1.5 rounded-md bg-white shadow-xs text-blue-900 transition';
       currentType = btn.dataset.type;
       fetchColleges();
     });

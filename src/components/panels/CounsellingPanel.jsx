@@ -135,21 +135,13 @@ export default function CounsellingPanel({ isVisible = true }) {
             <span className="text-slate-300">Choice Sequence Protocol</span>
           </div>
 
-          {/* Big Outlined / Filled Headline */}
-          <div className="relative">
-            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black font-['Space_Grotesk'] tracking-tighter leading-none select-none">
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-200 to-white">
-                COUNSELLING
-              </span>
+          {/* Editorial Headline */}
+          <div className="space-y-1">
+            <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Counselling Intelligence
             </h2>
-            <div
-              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-transparent select-none mt-1"
-              style={{
-                WebkitTextStroke: '1px rgba(147, 197, 253, 0.35)',
-                fontFamily: 'Space Grotesk'
-              }}
-            >
-              DECISION ENGINE
+            <div className="text-xl sm:text-2xl font-semibold text-slate-400">
+              Algorithmic Choice Architecture
             </div>
           </div>
 

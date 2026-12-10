@@ -6,7 +6,7 @@ export default function Navbar({ onJumpToFeature, activeFeatureIndex = 0 }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -22,10 +22,10 @@ export default function Navbar({ onJumpToFeature, activeFeatureIndex = 0 }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
         scrolled
-          ? 'bg-[#070d1e]/85 backdrop-blur-xl border-b border-white/[0.08] py-3.5 shadow-2xl'
-          : 'bg-transparent py-5 border-b border-transparent'
+          ? 'bg-[#0a0f1d]/95 backdrop-blur-md border-b border-slate-800 py-3 shadow-md'
+          : 'bg-transparent py-4 border-b border-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -33,28 +33,27 @@ export default function Navbar({ onJumpToFeature, activeFeatureIndex = 0 }) {
           {/* Brand */}
           <a
             href="/"
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg p-1"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg p-1"
             aria-label="PreJOSAA Homepage"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 p-[1px] shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-shadow">
-              <div className="w-full h-full bg-[#070d1e] rounded-[11px] flex items-center justify-center">
-                <svg
-                  className="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform duration-300"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                >
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                </svg>
-              </div>
+            <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-white">
+              <svg
+                className="w-4 h-4 text-slate-200"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold tracking-tight text-lg text-white font-['Space_Grotesk'] leading-none">
+              <span className="font-bold tracking-tight text-base text-white leading-none">
                 PreJOSAA
               </span>
-              <span className="text-[10px] font-mono tracking-widest uppercase text-blue-400/80">
-                Decision Engine
+              <span className="text-[9px] font-mono tracking-wider uppercase text-slate-400 mt-0.5">
+                Counselling Intelligence
               </span>
             </div>
           </a>
@@ -62,7 +61,7 @@ export default function Navbar({ onJumpToFeature, activeFeatureIndex = 0 }) {
           {/* Desktop Feature Scrub Links */}
           <nav
             aria-label="Feature navigation"
-            className="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.06] rounded-full p-1.5 backdrop-blur-md"
+            className="hidden md:flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-lg p-1"
           >
             {features.map((feat, idx) => {
               const isActive = activeFeatureIndex === idx;
@@ -70,58 +69,52 @@ export default function Navbar({ onJumpToFeature, activeFeatureIndex = 0 }) {
                 <button
                   key={feat.num}
                   onClick={() => onJumpToFeature(idx)}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                  className={`relative px-3 py-1.5 rounded-md text-xs font-medium tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                     isActive
-                      ? 'text-white font-semibold bg-white/[0.1] shadow-inner'
-                      : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                      ? 'text-white font-semibold bg-slate-800 shadow-xs'
+                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
                   }`}
                   aria-label={`Jump to ${feat.label}`}
                 >
-                  <span className="text-[10px] font-mono text-blue-400/70 mr-1.5">
+                  <span className="text-[10px] font-mono text-slate-400 mr-1.5">
                     {feat.num}
                   </span>
                   {feat.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full" />
-                  )}
                 </button>
               );
             })}
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <a
               href="/explore"
-              className="hidden lg:inline-flex items-center text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-lg"
+              className="hidden lg:inline-flex items-center text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 transition-colors rounded-lg"
             >
               Explore Institutes
             </a>
 
             <a
-              href="/login"
-              className="relative group overflow-hidden px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-md shadow-blue-600/30 hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-300 transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              href="/generator"
+              className="px-4 py-2 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-500/40 shadow-xs transition-all duration-150 flex items-center gap-1.5"
             >
-              <span className="relative z-10 flex items-center gap-1.5">
-                Get Started
-                <svg
-                  className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-              <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+              <span>Create List</span>
+              <svg
+                className="w-3.5 h-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
             </a>
 
             {/* Mobile Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle Navigation Menu"
             >
@@ -139,9 +132,9 @@ export default function Navbar({ onJumpToFeature, activeFeatureIndex = 0 }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#070d1e]/95 backdrop-blur-2xl border-b border-white/[0.08] px-6 py-5 space-y-3 animate-fade-in">
-          <div className="text-[11px] font-mono text-slate-400 uppercase tracking-widest mb-1">
-            Jump to Section
+        <div className="md:hidden bg-[#0a0f1d] border-b border-slate-800 px-5 py-4 space-y-3">
+          <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-1">
+            Navigation Sections
           </div>
           <div className="grid grid-cols-1 gap-1">
             {features.map((feat, idx) => (
@@ -151,25 +144,25 @@ export default function Navbar({ onJumpToFeature, activeFeatureIndex = 0 }) {
                   setMobileMenuOpen(false);
                   onJumpToFeature(idx);
                 }}
-                className="flex items-center justify-between p-2.5 rounded-xl text-left text-sm text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                className="flex items-center justify-between p-2.5 rounded-lg text-left text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors"
               >
                 <span>{feat.label}</span>
-                <span className="font-mono text-xs text-blue-400">{feat.num}</span>
+                <span className="font-mono text-xs text-slate-400">{feat.num}</span>
               </button>
             ))}
           </div>
-          <div className="pt-3 border-t border-white/[0.08] flex gap-3">
+          <div className="pt-3 border-t border-slate-800 flex gap-2">
             <a
               href="/explore"
-              className="flex-1 py-2 text-center text-xs font-semibold rounded-lg border border-white/10 text-slate-300 hover:text-white"
+              className="flex-1 py-2 text-center text-xs font-semibold rounded-lg border border-slate-700 text-slate-300 hover:text-white"
             >
               Colleges
             </a>
             <a
-              href="/login"
-              className="flex-1 py-2 text-center text-xs font-bold rounded-lg bg-blue-600 text-white shadow-md shadow-blue-600/30"
+              href="/generator"
+              className="flex-1 py-2 text-center text-xs font-bold rounded-lg bg-blue-600 text-white"
             >
-              Sign In
+              Generator
             </a>
           </div>
         </div>

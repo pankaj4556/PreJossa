@@ -128,21 +128,13 @@ export default function NirfPanel() {
             <span className="text-slate-300">National Institutional Ranking Framework</span>
           </div>
 
-          {/* Big Outlined & Filled Headline */}
-          <div className="relative">
-            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black font-['Space_Grotesk'] tracking-tighter leading-none select-none">
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-200 to-white">
-                NIRF
-              </span>
+          {/* Editorial Headline */}
+          <div className="space-y-1">
+            <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              NIRF Standings
             </h2>
-            <div
-              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-transparent select-none mt-1"
-              style={{
-                WebkitTextStroke: '1px rgba(251, 191, 36, 0.4)',
-                fontFamily: 'Space Grotesk'
-              }}
-            >
-              PRIORITIZATION
+            <div className="text-xl sm:text-2xl font-semibold text-slate-400">
+              Ministry of Education 2024 Audit
             </div>
           </div>
 
