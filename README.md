@@ -6,7 +6,7 @@ PreJOSAA is an enterprise-grade counseling decision support system built on an *
 
 ## 🛡️ Recovery Center & Business Continuity Architecture
 
-The application contains an administrative module — **Recovery Center** (`/@65783+@4556/admin/recovery`) — built for enterprise resilience, auditability, and rapid recovery from ransomware, data corruption, or operational errors.
+The application contains an administrative module — **Recovery Center**— built for enterprise resilience, auditability, and rapid recovery from ransomware, data corruption, or operational errors.
 
 ### Core Capabilities:
 1. **Automated Clean Recovery Point Validation**: Every backup is verified via a 4-tier check (`PRAGMA integrity_check`, `PRAGMA foreign_key_check`, minimum row count thresholds, smoke query join benchmarks) before being marked `VALIDATED_CLEAN` with a cryptographic SHA-256 fingerprint.
